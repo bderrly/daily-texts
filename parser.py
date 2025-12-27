@@ -93,7 +93,7 @@ def writeJson(content: List[List[str]], filename: str):
         day_key = day.isoformat()
         out[day_key] = {
             "prayer": record.pop(),
-            "doctrinal_message": record.pop(),
+            "doctrinal": record.pop(),
             "daily_watchword": record.pop(),
             "verses": record.pop(),
         }
@@ -103,7 +103,7 @@ def writeJson(content: List[List[str]], filename: str):
                     out[day_key]["weekly_watchword"] = item
                     record.remove(item)
 
-            out[day_key]["special_remark"] = record
+            out[day_key]["special_remarks"] = record
         day = day.fromordinal(day.toordinal() + 1)
 
     with open(filename, "w", encoding="utf-8") as out_file:
