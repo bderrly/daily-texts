@@ -95,7 +95,7 @@ def writeJson(content: List[List[str]], filename: str):
             "prayer": record.pop(),
             "doctrinal": record.pop(),
             "daily_watchword": record.pop(),
-            "verses": record.pop(),
+            "verses": [verse.strip() for verse in record.pop().split(";")],
         }
         if record:
             for item in record[:]:
