@@ -183,6 +183,20 @@ Heavenly Guide, we know it is too easy to be ashamed. Amen."""
         # Usually these references in the Moravian Daily Texts are meant to be a single block.
         self.assertEqual(parser.clean_verse("John 1:(1-9),11-18"), "John 1:1-9,11-18")
 
+        # Cross-chapter comma ranges should not be truncated or mangled
+        self.assertEqual(
+            parser.clean_verse("John 15:26-27,16:4b-15"), "John 15:26-27,16:4b-15"
+        )
+        self.assertEqual(
+            parser.clean_verse("James 3:13-4:3,7-8a"), "James 3:13-4:3,7-8a"
+        )
+
+        # Partial-verse letter suffixes should be preserved
+        self.assertEqual(parser.clean_verse("Psalm 104:24-34,35b"), "Psalm 104:24-35b")
+        self.assertEqual(
+            parser.clean_verse("Joshua 24:1-2a,14-18"), "Joshua 24:1-2a,14-18"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
